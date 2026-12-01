@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | UTYCC Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <!-- Add this to your <head> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  <div class="site-shell">
+    
+    <!-- Simplified header for auth flow (keeps focus on logging in) -->
+    <header class="site-header site-header--auth">
+      <div class="container navbar navbar--center">
+        <a class="brand" href="index.html">
+          <span class="brand__mark">CC</span>
+          <span class="brand__text">UTYCC Canteen</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-content auth-page-layout">
+      <div class="auth-card-container">
+        
+        <div class="auth-modal auth-modal--page">
+          <h1 class="auth-modal__title">Log In</h1>
+          
+          <form id="login-form" action="#" method="post" class="auth-form">
+            
+            <div class="form-field">
+              <label class="form-label" for="login-email">Email</label>
+              <input class="form-input" id="login-email" name="email" type="email" placeholder="student@school.edu" required autocomplete="email">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="password-wrapper">
+                <input class="form-input" id="login-password" name="password" type="password" placeholder="Password" required autocomplete="current-password">
+                <button type="button" class="password-toggle" data-toggle="password" aria-label="Show password" aria-pressed="false">SHOW</button>
+              </div>
+            </div>
+
+            <div class="auth-form__options">
+              <label class="checkbox-label">
+                <input type="checkbox" name="remember">
+                <span>Remember me</span>
+              </label>
+              <a class="auth-link" href="#">Forgot Password?</a>
+            </div>
+
+            <button class="button button--accent auth-submit" type="submit">LOG IN</button>
+          </form>
+
+          <div class="auth-divider">
+            <span>OR CONTINUE WITH</span>
+          </div>
+
+          <!-- Social Logins (Using Bootstrap Icons) -->
+          <div class="social-logins">
+            <button class="social-btn" type="button" aria-label="Log in with Apple">
+              <i class="bi bi-apple"></i>
+            </button>
+            <button class="social-btn" type="button" aria-label="Log in with Facebook">
+              <i class="bi bi-facebook"></i>
+            </button>
+            <button class="social-btn" type="button" aria-label="Log in with Google">
+              <i class="bi bi-google"></i>
+            </button>
+          </div>
+
+          <p class="auth-footer">
+            Don't have an account yet? <a href="signup.html" class="auth-link auth-link--bold">Sign Up</a>
+          </p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>

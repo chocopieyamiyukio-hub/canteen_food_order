@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Campus Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand__mark">CC</span><span class="brand__text">Campus Canteen</span></a><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span class="nav-toggle__bar"></span></button><ul class="nav-menu" id="primary-navigation"><li><a class="nav-menu__link" href="index.html">Home</a></li><li><a class="nav-menu__link" href="products.html">Products</a></li><li><a class="nav-menu__link" href="orders.html">My Orders</a></li><li><a class="nav-menu__link" href="about.html">About</a></li><li><a class="nav-menu__link is-active" href="contact.html">Contact</a></li></ul><div class="nav-actions"><a class="button button--ghost" href="login.html">Login</a><a class="button" href="cart.html">Cart</a></div></div></header>
+    <main class="main-content">
+      <section class="page-hero"><div class="container"><h1 class="page-title">Contact Us</h1><p class="section__text">Send feedback, ask about your order, or contact the canteen team.</p></div></section>
+      <section class="section">
+        <div class="container contact-grid">
+          <aside class="contact-card">
+            <h2>Contact Information</h2>
+            <ul class="contact-list">
+              <li><h3>School Gmail</h3><p><a href="mailto:campuscanteen@gmail.com">campuscanteen@gmail.com</a></p></li>
+              <li><h3>Phone</h3><p><a href="tel:+959123456789">+95 9 123 456 789</a></p></li>
+              <li><h3>Canteen Location</h3><p>Main campus building, ground floor, beside the student hall.</p></li>
+              <li><h3>Service Hours</h3><p>Monday to Friday, 7:30 AM - 3:30 PM</p></li>
+            </ul>
+          </aside>
+          <form class="form-card" action="#" method="post">
+            <h2>Student Inquiry Form</h2>
+            <div class="form-grid">
+              <div class="form-field"><label class="form-label" for="contact-name">Name</label><input class="form-input" id="contact-name" type="text" required></div>
+              <div class="form-field"><label class="form-label" for="contact-email">Email</label><input class="form-input" id="contact-email" type="email" required></div>
+              <div class="form-field form-field--full"><label class="form-label" for="subject">Subject</label><input class="form-input" id="subject" type="text" placeholder="Order question, menu feedback, payment help..." required></div>
+              <div class="form-field form-field--full"><label class="form-label" for="message">Feedback</label><textarea class="form-textarea" id="message" placeholder="Fill your feedback here..." required></textarea></div>
+            </div>
+            <div class="form-actions form-actions--spaced"><button class="button button--secondary" type="submit">Send Message</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><div class="footer-layout"><div><h2 class="footer-title">Campus Canteen</h2><p>Quick ordering for students, teachers, and staff.</p></div><nav><h2 class="footer-title">Menu</h2><ul class="footer-links"><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></nav><nav><h2 class="footer-title">Support</h2><ul class="footer-links"><li><a href="orders.html">My Orders</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html">About</a></li></ul></nav><div><h2 class="footer-title">Hours</h2><p>Monday to Friday<br>7:30 AM - 3:30 PM</p></div></div><p class="footer-bottom">&copy; 2026 Campus Canteen. All rights reserved.</p></div></footer>
+  </div>
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>

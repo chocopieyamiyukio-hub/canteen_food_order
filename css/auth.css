@@ -1,0 +1,270 @@
+/* --- Authentication System (Login Modal & Sign Up Page) --- */
+
+/* Modal Overlay & Blur Effect */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 35, 27, 0.55); /* Deep Espresso tint */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  
+  /* Initial State for Animation */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.auth-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Auth Card (Shared between Modal & Sign Up Page) */
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 48px 40px;
+  box-shadow: var(--shadow-md);
+  
+  /* Initial State for Scale Animation (Modal only) */
+  transform: scale(0.96) translateY(15px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+.auth-overlay.is-active .auth-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Sign up page specific reset */
+.auth-modal--page {
+  transform: none;
+  opacity: 1;
+  max-width: 500px;
+  margin: 64px auto;
+}
+
+/* Close Button */
+.auth-modal__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: var(--color-muted-text);
+  padding: 8px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-modal__close:hover,
+.auth-modal__close:focus-visible {
+  color: var(--color-danger);
+  background: var(--color-bg);
+  transform: rotate(90deg);
+}
+
+/* Typography & Forms */
+.auth-modal__title {
+  margin: 0 0 32px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-align: center;
+  color: var(--color-primary-dark);
+}
+
+.auth-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Password Input Enhancements */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper .form-input {
+  padding-right: 70px; 
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--color-muted-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--color-primary-dark);
+}
+
+/* Form Options & Links */
+.auth-form__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.auth-form__options--terms {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted-text);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.auth-link {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.auth-link--bold {
+  font-weight: 600;
+}
+
+.auth-link:hover,
+.auth-link:focus-visible {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.auth-submit {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+/* Divider section */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 32px 0;
+  color: var(--color-muted-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.auth-divider span {
+  padding: 0 16px;
+}
+
+/* Social Logins */
+.social-logins {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.social-btn {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-btn:hover,
+.social-btn:focus-visible {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+/* Bottom Footer */
+.auth-footer {
+  text-align: center;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+/* Navbar Center (Used on Sign Up Page) */
+.navbar--center {
+  justify-content: center;
+  border-bottom: 0;
+}
+.site-header--auth {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 580px) {
+  .auth-modal {
+    padding: 32px 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .social-logins {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Canteen | Quick Student Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="index.html" aria-label="Campus Canteen home">
+          <span class="brand__mark">CC</span>
+          <span class="brand__text">Campus Canteen</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="nav-toggle__bar"></span>
+        </button>
+        <ul class="nav-menu" id="primary-navigation">
+          <li><a class="nav-menu__link is-active" href="index.html">Home</a></li>
+          <li><a class="nav-menu__link" href="products.html">Products</a></li>
+          <li><a class="nav-menu__link" href="orders.html">My Orders</a></li>
+          <li><a class="nav-menu__link" href="about.html">About</a></li>
+          <li><a class="nav-menu__link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="button button--ghost" href="login.html">Login</a>
+          <a class="button" href="cart.html">Cart</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="main">
+      <section class="hero">
+        <div class="container hero__content">
+          <p class="hero__tagline">Fast meals between classes</p>
+          <h1 class="hero__title">Order lunch before the bell rings</h1>
+          <p class="hero__text">Fresh meals, snacks, and drinks prepared by the school canteen with quick pickup and simple checkout for busy students.</p>
+          <div class="hero__actions">
+            <a class="button button--accent" href="products.html">Order Now</a>
+            <a class="button button--ghost" href="#categories">Browse Categories</a>
+          </div>
+          <div class="hero__stats" aria-label="Canteen highlights">
+            <div class="stat-card"><span class="stat-card__value">10 min</span><span class="stat-card__label">average prep</span></div>
+            <div class="stat-card"><span class="stat-card__value">35+</span><span class="stat-card__label">daily items</span></div>
+            <div class="stat-card"><span class="stat-card__value">7:30 AM</span><span class="stat-card__label">orders open</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <p class="section__eyebrow">Popular today</p>
+              <h2 class="section__title">Featured Products</h2>
+            </div>
+            <a class="button button--ghost" href="products.html">View Menu</a>
+          </div>
+          <div class="grid grid--products" id="featured-products"></div>
+        </div>
+      </section>
+
+      <section class="section section--compact" id="categories">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <p class="section__eyebrow">Jump straight in</p>
+              <h2 class="section__title">Shop by Categories</h2>
+            </div>
+          </div>
+          <div class="grid grid--categories">
+            <a class="category-card category-card--meals" href="products.html">
+              <h3 class="category-card__title">Meals</h3>
+              <p class="category-card__text">Rice bowls, noodles, burgers</p>
+            </a>
+            <a class="category-card category-card--drinks" href="products.html">
+              <h3 class="category-card__title">Drinks</h3>
+              <p class="category-card__text">Juices, tea, water, smoothies</p>
+            </a>
+            <a class="category-card category-card--snacks" href="products.html">
+              <h3 class="category-card__title">Snacks</h3>
+              <p class="category-card__text">Quick bites for short breaks</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-layout">
+          <div><h2 class="footer-title">Campus Canteen</h2><p>Quick ordering for students, teachers, and staff.</p></div>
+          <nav><h2 class="footer-title">Menu</h2><ul class="footer-links"><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></nav>
+          <nav><h2 class="footer-title">Support</h2><ul class="footer-links"><li><a href="orders.html">My Orders</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html">About</a></li></ul></nav>
+          <div><h2 class="footer-title">Hours</h2><p>Monday to Friday<br>7:30 AM - 3:30 PM</p></div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 Campus Canteen. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>

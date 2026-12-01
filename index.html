@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTYCC Canteen | Quick Student Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <a class="brand" href="index.html" aria-label="UTYCC Canteen home">
+        <span class="brand__mark">YCC</span>
+        <span class="brand__text">UTYCC CANTEEN</span>
+      </a>
+      <button class="nav-toggle" id="mobileNavToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside class="site-sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <a class="brand" href="index.html" aria-label="UTYCC Canteen home">
+          <span class="brand__mark">YCC</span>
+          <span class="brand__text">UTYCC CANTEEN</span>
+        </a>
+      </div>
+      
+      <ul class="nav-menu" id="primary-navigation">
+        <li>
+          <a class="nav-menu__link is-active" href="index.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a class="nav-menu__link" href="products.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag-check-fill" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0m-.646 5.354a.5.5 0 0 0-.708-.708L7.5 10.793 6.354 9.646a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+            </svg>
+            Products
+          </a>
+        </li>
+        <li>
+          <a class="nav-menu__link" href="orders.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-text" viewBox="0 0 16 16">
+              <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+              <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>
+            </svg>
+            My Orders
+          </a>
+        </li>
+        <li>
+          <a class="nav-menu__link" href="about.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            About
+          </a>
+        </li>
+        <li>
+          <a class="nav-menu__link" href="contact.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar__footer">
+        <ul>
+          <li>
+            <a href="#" id="openAuthBtn" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+          </li>
+        </ul>
+        <a class="button button--full" href="cart.html">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+          Cart
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <section class="hero">
+        <div class="container hero__content">
+          <p class="hero__tagline">Fast meals between classes</p>
+          <h1 class="hero__title">Order lunch before the bell rings</h1>
+          <p class="hero__text">Fresh meals, snacks, and drinks prepared by the school canteen with quick pickup and simple checkout for busy students.</p>
+          <div class="hero__actions">
+            <a class="button button--accent" href="shops.html">Choose a Shop</a>
+            <a class="button button--ghost" href="#categories">Browse Categories</a>
+          </div>
+          <div class="hero__stats" aria-label="Canteen highlights">
+            <div class="stat-card"><span class="stat-card__value">10 min</span><span class="stat-card__label">average prep</span></div>
+            <div class="stat-card"><span class="stat-card__value">35+</span><span class="stat-card__label">daily items</span></div>
+            <div class="stat-card"><span class="stat-card__value">7:30 AM</span><span class="stat-card__label">orders open</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <p class="section__eyebrow">Popular today</p>
+              <h2 class="section__title">Featured Products</h2>
+            </div>
+            <a class="button button--ghost" href="shops.html">View Shops</a>
+          </div>
+          <div class="grid grid--products" id="featured-products"></div>
+        </div>
+      </section>
+
+      <section class="section section--compact" id="categories">
+        <div class="container">
+          <div class="section__header">
+            <div>
+              <p class="section__eyebrow">Make the most of your break</p>
+              <h2 class="section__title">Quick Actions</h2>
+            </div>
+          </div>
+          <div class="grid grid--categories">
+            <a class="category-card" href="shops.html">
+              <h3 class="category-card__title">Choose a shop</h3>
+              <p class="category-card__text">Start your order from your favourite canteen stall in seconds.</p>
+            </a>
+            <a class="category-card" href="products.html">
+              <h3 class="category-card__title">Browse the menu</h3>
+              <p class="category-card__text">See popular meals, drinks, and snacks before you decide.</p>
+            </a>
+            <a class="category-card" href="orders.html">
+              <h3 class="category-card__title">Track your orders</h3>
+              <p class="category-card__text">Check what you’ve already ordered and stay on top of pickup.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-layout">
+          <div>
+            <h2 class="footer-title">UTYCC Canteen</h2>
+            <p>Quick ordering for students, teachers, and staff.</p>
+          </div>
+          <nav aria-label="Footer menu">
+            <h2 class="footer-title">Menu</h2>
+            <ul class="footer-links">
+              <li><a href="products.html">Products</a></li>
+              <li><a href="cart.html">Cart</a></li>
+              <li><a href="checkout.html">Checkout</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Footer support">
+            <h2 class="footer-title">Support</h2>
+            <ul class="footer-links">
+              <li><a href="orders.html">My Orders</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="about.html">About</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 class="footer-title">Hours</h2>
+            <p>Monday to Friday<br>7:30 AM - 3:30 PM</p>
+          </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 UTYCC Canteen. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= Authentication Modal ================= -->
+  <div class="auth-overlay" id="authOverlay"></div>
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <i class="fa-solid fa-xmark modal-close" id="closeAuthModal" aria-label="Close modal"></i>
+
+    <!-- Login View -->
+    <div id="loginView" class="auth-view active">
+      <h2 class="modal-title" id="modalTitle">Log In</h2>
+      <form id="loginForm">
+        <div class="modal-input-group">
+          <label for="loginPhone">Phone Number</label>
+          <input type="tel" id="loginPhone" placeholder="09xxxxxxxxx" required>
+        </div>
+        <div class="modal-input-group password-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <span class="toggle-password" onclick="togglePassword('loginPassword')">SHOW</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-modal-submit">LOG IN</button>
+      </form>
+      
+      <div class="forgot-link-container">
+        <a href="#" class="forgot-pwd-link">Forgot Password?</a>
+      </div>
+
+      <div class="social-divider">
+        <span>OR CONTINUE WITH</span>
+      </div>
+      
+      <div class="social-logins">
+        <button class="social-btn" type="button" aria-label="Sign in with Apple"><i class="fa-brands fa-apple"></i></button>
+        <button class="social-btn" type="button" aria-label="Sign in with Facebook" style="color: #1877F2;"><i class="fa-brands fa-facebook"></i></button>
+        <button class="social-btn" type="button" aria-label="Sign in with Google" style="color: #DB4437;"><i class="fa-brands fa-google"></i></button>
+        <button class="social-btn" type="button" aria-label="Sign in with Amazon"><i class="fa-brands fa-amazon"></i></button>
+      </div>
+
+      <div class="modal-footer">
+        Don't have an account yet? <a href="#" id="switchToSignUp">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Sign Up View -->
+    <div id="signUpView" class="auth-view">
+      <h2 class="modal-title">Sign Up</h2>
+      <form id="signUpForm">
+        <div class="modal-input-group">
+          <label for="signUpName">Full Name</label>
+          <input type="text" id="signUpName" placeholder="Mg Mg" required>
+        </div>
+        <div class="modal-input-group">
+          <label for="signUpPhone">Phone Number</label>
+          <input type="tel" id="signUpPhone" placeholder="09xxxxxxxxx" required>
+        </div>
+        <div class="modal-input-group password-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="Create Password" required>
+          <span class="toggle-password" onclick="togglePassword('signupPassword')">SHOW</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-modal-submit">SIGN UP</button>
+      </form>
+      
+      <div class="modal-footer" style="margin-top: 1.5rem;">
+        Already have an account? <a href="#" id="switchToLogin">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+<script src="js/main.js?v=15"></script>
+  
+</body>
+</html>

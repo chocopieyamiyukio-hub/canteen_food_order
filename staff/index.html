@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard | UTYCC Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  
+  <style>
+    /* =========================================
+       SPLIT VIEW / TAB SYSTEM
+       ========================================= */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    .view-section.is-active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #view-stock .dashboard-panel {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       AESTHETIC & PROFESSIONAL BUTTON THEME
+       ========================================= */
+    
+    /* Base Button Style (Primary) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.4rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px; /* Professional, slightly softer corners */
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transition */
+      
+      /* Professional Sage Green */
+      background: #52796f; 
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(47, 62, 70, 0.15), 0 2px 4px -1px rgba(47, 62, 70, 0.1);
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+      background: #354f52; /* Deep Forest Charcoal on hover */
+      box-shadow: 0 8px 12px -3px rgba(47, 62, 70, 0.2), 0 4px 6px -2px rgba(47, 62, 70, 0.1);
+      color: #ffffff;
+    }
+    
+    .button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px -1px rgba(47, 62, 70, 0.15);
+    }
+
+    /* Accent Button (Organic Sage Gradient) */
+    .button--accent {
+      background: linear-gradient(135deg, #84a98c 0%, #52796f 100%);
+      box-shadow: 0 4px 6px -1px rgba(82, 121, 111, 0.25), 0 2px 4px -1px rgba(82, 121, 111, 0.15);
+    }
+    .button--accent:hover {
+      box-shadow: 0 8px 15px -3px rgba(82, 121, 111, 0.35), 0 4px 6px -2px rgba(82, 121, 111, 0.2);
+    }
+
+    /* Secondary Button (Pale Matcha) */
+    .button--secondary {
+      background: #cad2c5;
+      color: #2f3e46;
+      box-shadow: none;
+    }
+    .button--secondary:hover {
+      background: #84a98c;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(47, 62, 70, 0.1);
+    }
+
+    /* Ghost Button (Outline / Transparent) */
+    .button--ghost {
+      background: transparent;
+      color: #52796f;
+      border: 2px solid #52796f;
+      box-shadow: none;
+    }
+    .button--ghost:hover {
+      background: #52796f;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(82, 121, 111, 0.2);
+    }
+
+    /* Filter Chips (Pill shape for sorting) */
+    .filter-chip {
+      padding: 0.5rem 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #dce1df;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #6b7b75;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-chip:hover {
+      border-color: #84a98c;
+      background: #f5f7f6;
+      color: #354f52;
+      transform: translateY(-1px);
+    }
+    .filter-chip.is-selected {
+      background: #52796f;
+      color: #ffffff;
+      border-color: #52796f;
+      box-shadow: 0 4px 6px -1px rgba(82, 121, 111, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="#view-dashboard" aria-label="UTYCC Canteen staff dashboard">
+          <span class="brand__mark">CC</span>
+          <span class="brand__text">Staff Panel</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="nav-toggle__bar"></span>
+        </button>
+        <ul class="nav-menu" id="primary-navigation">
+          <li><a class="nav-menu__link is-active" href="#view-dashboard">Dashboard</a></li>
+          <li><a class="nav-menu__link" href="#view-orders">Orders</a></li>
+          <li><a class="nav-menu__link" href="#view-stock">Stock</a></li>
+          <li><a class="nav-menu__link" href="#view-tools">Tools</a></li>
+          <li><a class="nav-menu__link" href="../index.html">Customer Site</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="button button--ghost" href="../login.html">Sign Out</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="main">
+      
+      <!-- VIEW: DASHBOARD -->
+      <div id="view-dashboard" class="view-section is-active">
+        <section class="dashboard-hero">
+          <div class="container">
+            <p class="section__eyebrow">Private staff workspace</p>
+            <h1 class="page-title">Canteen Staff Dashboard</h1>
+            <p class="section__text">Manage student orders, kitchen preparation, item stock, and menu notices from one focused staff interface.</p>
+            <div class="dashboard-actions">
+              <a class="button button--accent nav-trigger" href="#view-orders">View Order Queue</a>
+              <a class="button button--ghost nav-trigger" href="#view-stock">Check Stock</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="metric-grid" aria-label="Today's staff metrics">
+              <article class="metric-card">
+                <p class="metric-card__label">New Orders</p>
+                <span class="metric-card__value">18</span>
+                <span class="metric-card__hint">6 waiting for confirmation</span>
+              </article>
+              <article class="metric-card">
+                <p class="metric-card__label">Preparing</p>
+                <span class="metric-card__value">9</span>
+                <span class="metric-card__hint">Average prep: 10 min</span>
+              </article>
+              <article class="metric-card">
+                <p class="metric-card__label">Ready</p>
+                <span class="metric-card__value">4</span>
+                <span class="metric-card__hint">Waiting for pickup</span>
+              </article>
+              <article class="metric-card">
+                <p class="metric-card__label">Revenue</p>
+                <span class="metric-card__value">$126</span>
+                <span class="metric-card__hint">Cash and transfer today</span>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: ORDERS -->
+      <div id="view-orders" class="view-section">
+        <section class="section">
+          <div class="container">
+            <section class="dashboard-panel" id="order-queue" aria-labelledby="order-queue-title">
+              <div class="dashboard-panel__header">
+                <h2 id="order-queue-title">Live Order Queue</h2>
+                <div class="filters" data-choice-group aria-label="Order status filter">
+                  <button class="filter-chip is-selected" type="button">All</button>
+                  <button class="filter-chip" type="button">Pending</button>
+                  <button class="filter-chip" type="button">Preparing</button>
+                  <button class="filter-chip" type="button">Ready</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table staff-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Student</th>
+                      <th>Items</th>
+                      <th>Pickup</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>#ORD-2056</strong><br><span class="order-priority">Rush</span></td>
+                      <td>May Thu<br><span class="order-items">Grade 10-A</span></td>
+                      <td><span class="order-items">Fried Noodles x2, Strawberry Yogurt x1</span></td>
+                      <td>10:20 AM</td>
+                      <td>$8.20</td>
+                      <td><span class="badge badge--pending">Pending</span></td>
+                      <td><button class="button button--secondary" type="button">Confirm</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>#ORD-2055</strong></td>
+                      <td>Ko Min<br><span class="order-items">Grade 9-B</span></td>
+                      <td><span class="order-items">Mohinga x1, Iced Lemon Tea x1</span></td>
+                      <td>10:25 AM</td>
+                      <td>$3.80</td>
+                      <td><span class="badge badge--preparing">Preparing</span></td>
+                      <td><button class="button" type="button">Mark Ready</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>#ORD-2054</strong></td>
+                      <td>Htet Htet<br><span class="order-items">Grade 11-C</span></td>
+                      <td><span class="order-items">Nan Gyi Thoke x1</span></td>
+                      <td>10:30 AM</td>
+                      <td>$1.50</td>
+                      <td><span class="badge badge--confirmed">Ready</span></td>
+                      <td><button class="button button--accent" type="button">Complete</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>#ORD-2053</strong></td>
+                      <td>Aye Chan<br><span class="order-items">Grade 8-A</span></td>
+                      <td><span class="order-items">Potato Marlar x1, Coffee x1</span></td>
+                      <td>10:35 AM</td>
+                      <td>$4.10</td>
+                      <td><span class="badge badge--completed">Completed</span></td>
+                      <td><button class="button button--ghost" type="button">Receipt</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section section--compact">
+          <div class="container">
+            <div class="section__header">
+              <div>
+                <p class="section__eyebrow">Kitchen flow</p>
+                <h2 class="section__title">Preparation Board</h2>
+              </div>
+            </div>
+            <div class="kitchen-board">
+              <article class="task-card">
+                <h3>Pending Confirmation</h3>
+                <p>Check payment method, stock, and pickup time before accepting the order.</p>
+                <div class="task-card__footer"><span class="badge badge--pending">6 orders</span><button class="button button--secondary" type="button">Review</button></div>
+              </article>
+              <article class="task-card">
+                <h3>Now Preparing</h3>
+                <p>Batch similar meals together and keep drinks near the pickup counter.</p>
+                <div class="task-card__footer"><span class="badge badge--preparing">9 orders</span><button class="button" type="button">Update</button></div>
+              </article>
+              <article class="task-card">
+                <h3>Ready for Pickup</h3>
+                <p>Call student names clearly and mark orders complete after collection.</p>
+                <div class="task-card__footer"><span class="badge badge--confirmed">4 orders</span><button class="button button--accent" type="button">Complete</button></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: STOCK -->
+      <div id="view-stock" class="view-section">
+        <section class="section">
+          <div class="container">
+            <aside class="dashboard-panel" aria-labelledby="stock-title">
+              <div class="dashboard-panel__header">
+                <h2 id="stock-title">Menu Stock</h2>
+                <a class="button button--ghost" href="../products.html">Public Menu</a>
+              </div>
+              <div class="dashboard-panel__body">
+                <ul class="inventory-list">
+                  <li class="inventory-card">
+                    <img src="../FriedNoodles.jpg" alt="Fried noodles">
+                    <div><h3>Fried Noodles</h3><p>Meals</p></div>
+                    <span class="stock-level">24 left</span>
+                  </li>
+                  <li class="inventory-card">
+                    <img src="../Mohinga.jpg" alt="Mohinga">
+                    <div><h3>Mohinga</h3><p>Meals</p></div>
+                    <span class="stock-level stock-level--low">5 left</span>
+                  </li>
+                  <li class="inventory-card">
+                    <img src="../StrawberryYogurt.jpg" alt="Strawberry yogurt">
+                    <div><h3>Strawberry Yogurt</h3><p>Drinks</p></div>
+                    <span class="stock-level">31 left</span>
+                  </li>
+                  <li class="inventory-card">
+                    <img src="../Nan Gyi Thoke.jpg" alt="Nan Gyi Thoke">
+                    <div><h3>Nan Gyi Thoke</h3><p>Snacks</p></div>
+                    <span class="stock-level stock-level--low">7 left</span>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: TOOLS -->
+      <div id="view-tools" class="view-section">
+        <section class="section section--compact">
+          <div class="container staff-tools">
+            <form class="form-card" action="#" method="post">
+              <h2>Add Menu Notice</h2>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="notice-title">Notice Title</label>
+                  <input class="form-input" id="notice-title" type="text" placeholder="Today's special, sold out item, pickup delay...">
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="notice-message">Message</label>
+                  <textarea class="form-textarea" id="notice-message" placeholder="Write a short update for students."></textarea>
+                </div>
+              </div>
+              <div class="form-actions form-actions--spaced"><button class="button" type="submit">Publish Notice</button></div>
+            </form>
+
+            <form class="form-card" action="#" method="post">
+              <h2>Quick Stock Update</h2>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="stock-item">Menu Item</label>
+                  <select class="form-select" id="stock-item">
+                    <option>Fried Noodles</option>
+                    <option>Mohinga</option>
+                    <option>Strawberry Yogurt</option>
+                    <option>Nan Gyi Thoke</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="stock-count">Available Count</label>
+                  <input class="form-input" id="stock-count" type="number" min="0" value="24">
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="payment-option"><input type="checkbox"> Mark item as available for students</label>
+                </div>
+              </div>
+              <div class="form-actions form-actions--spaced"><button class="button button--secondary" type="submit">Save Stock</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+      
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-layout">
+          <div><h2 class="footer-title">Staff Panel</h2><p>Private workspace for canteen operations.</p></div>
+          <nav>
+            <h2 class="footer-title">Staff</h2>
+            <ul class="footer-links">
+              <li><a href="#view-orders" class="nav-trigger">Order Queue</a></li>
+              <li><a href="#view-stock" class="nav-trigger">Stock</a></li>
+              <li><a href="#view-tools" class="nav-trigger">Tools</a></li>
+            </ul>
+          </nav>
+          <nav><h2 class="footer-title">Customer</h2><ul class="footer-links"><li><a href="../index.html">Customer Home</a></li><li><a href="../products.html">Public Menu</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+          <div><h2 class="footer-title">Hours</h2><p>Monday to Friday<br>7:30 AM - 3:30 PM</p></div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 UTYCC Canteen. Staff access required.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/main.js?v=15"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabLinks = document.querySelectorAll('.nav-menu__link[href^="#"], .nav-trigger');
+      const navMenuLinks = document.querySelectorAll('.nav-menu__link');
+      const views = document.querySelectorAll('.view-section');
+
+      tabLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          const targetId = link.getAttribute('href');
+          const targetView = document.querySelector(targetId);
+          
+          if (targetView) {
+            views.forEach(v => v.classList.remove('is-active'));
+            navMenuLinks.forEach(l => l.classList.remove('is-active'));
+            targetView.classList.add('is-active');
+            
+            const correspondingNav = document.querySelector(`.nav-menu__link[href="${targetId}"]`);
+            if (correspondingNav) {
+              correspondingNav.classList.add('is-active');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

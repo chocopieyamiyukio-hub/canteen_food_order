@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Campus Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="index.html"><span class="brand__mark">CC</span><span class="brand__text">Campus Canteen</span></a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span class="nav-toggle__bar"></span></button>
+        <ul class="nav-menu" id="primary-navigation"><li><a class="nav-menu__link" href="index.html">Home</a></li><li><a class="nav-menu__link is-active" href="products.html">Products</a></li><li><a class="nav-menu__link" href="orders.html">My Orders</a></li><li><a class="nav-menu__link" href="about.html">About</a></li><li><a class="nav-menu__link" href="contact.html">Contact</a></li></ul>
+        <div class="nav-actions"><a class="button button--ghost" href="login.html">Login</a><a class="button" href="cart.html">Cart</a></div>
+      </div>
+    </header>
+    <main class="main-content" id="main">
+      <section class="page-hero"><div class="container"><h1 class="page-title">Food Menu</h1><p class="section__text">Find meals, snacks, and drinks quickly with search and simple filters.</p></div></section>
+      <section class="section">
+        <div class="container">
+          <div class="toolbar">
+            <label class="search-field" for="product-search"><input id="product-search" type="search" placeholder="Search for rice, burger, juice, snack..."></label>
+            <a class="button button--accent" href="checkout.html">Checkout</a>
+          </div>
+          <div class="filters" data-choice-group aria-label="Category filters">
+            <button class="filter-chip is-selected" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="Meals">Meals</button><button class="filter-chip" type="button" data-filter="Drinks">Drinks</button><button class="filter-chip" type="button" data-filter="Snacks">Snacks</button><button class="filter-chip" type="button" data-filter="under-2">Under $2</button><button class="filter-chip" type="button" data-filter="available">Available</button>
+          </div>
+          <div class="grid grid--products mt-24" id="product-grid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><div class="footer-layout"><div><h2 class="footer-title">Campus Canteen</h2><p>Quick ordering for students, teachers, and staff.</p></div><nav><h2 class="footer-title">Menu</h2><ul class="footer-links"><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></nav><nav><h2 class="footer-title">Support</h2><ul class="footer-links"><li><a href="orders.html">My Orders</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html">About</a></li></ul></nav><div><h2 class="footer-title">Hours</h2><p>Monday to Friday<br>7:30 AM - 3:30 PM</p></div></div><p class="footer-bottom">&copy; 2026 Campus Canteen. All rights reserved.</p></div></footer>
+  </div>
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>

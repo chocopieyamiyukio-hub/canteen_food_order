@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Complete your UTYCC Canteen order.">
+    <title>Checkout | UTYCC Canteen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main class="main-content" id="main">
+      <section class="page-hero">
+        <div class="container">
+          <h1 class="page-title">Checkout</h1>
+          <p class="section__text">Fill in your information once. The same customer, pickup, and note information will be sent to every shop in your cart. Each shop keeps its own payment method and KPay account.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container checkout-layout">
+          <div class="form-card">
+            <h2>Pickup information</h2>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="customer-name">Name</label>
+                <input class="form-input" id="customer-name" required autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customer-phone">Phone number</label>
+                <input class="form-input" id="customer-phone" type="tel" required autocomplete="tel" placeholder="09xxxxxxxxx">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pickup-time">Pickup time</label>
+                <input class="form-input" id="pickup-time" type="time" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="checkout-notes">Shop notes</label>
+                <textarea class="form-textarea" id="checkout-notes" placeholder="Add pickup or food notes for all shops in this order"></textarea>
+              </div>
+            </div>
+            <div class="empty-state empty-state--compact" id="checkout-empty" hidden>
+              <h3>Your cart is empty</h3>
+              <p>Add dishes from the shops to create separate shop orders.</p>
+            </div>
+            <div id="checkout-groups"></div><button class="button button--accent" id="place-all-orders" type="button" hidden>Place All Orders</button>
+          </div>
+          <aside class="summary-card">
+            <h2>Order summary</h2>
+            <ul class="summary-list" id="checkout-summary"></ul>
+            <div class="summary-row summary-row--total">
+              <span>Total</span>
+              <strong id="checkout-total">0 MMK</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script src="js/main.js?v=15"></script>
+  </body>
+</html>
